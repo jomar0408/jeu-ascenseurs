@@ -1,7 +1,7 @@
 {
   "name": "Le Jeu des Ascenseurs",
   "short_name": "Ascenseurs",
-  "description": "Devinez quel ascenseur arrivera le premier au 7e étage.",
+  "description": "Devinez quel ascenseur arrivera le premier au 7e étage, puis combien de personnes vont sortir à chaque arrêt.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

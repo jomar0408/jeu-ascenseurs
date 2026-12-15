@@ -25,6 +25,7 @@
   #app{max-width:720px;margin:0 auto;padding:14px 12px 24px;display:flex;flex-direction:column;gap:12px;min-height:100%;
     padding-top:max(14px, env(safe-area-inset-top))}
   h1{font-size:20px;margin:0;letter-spacing:.3px}
+  .hidden{display:none !important}
   .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .hud div{background:#262a30;border-radius:10px;padding:8px 6px;text-align:center}
   .hud small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
@@ -50,9 +51,6 @@
   .arrows i.on{color:var(--up);text-shadow:0 0 8px var(--up)}
   .stopped{font-size:11px;color:#ffd27a;visibility:hidden;height:14px}
   .stopped.on{visibility:visible}
-  .stops{font-size:11px;color:var(--muted);text-align:center;min-height:30px;line-height:1.3;max-width:120px}
-  .stops b{color:#ffd27a;font-variant-numeric:tabular-nums}
-  .stops .direct{color:var(--up)}
   .door{position:relative;width:100%;max-width:120px;aspect-ratio:3/5;border:5px solid #5d646c;border-bottom:none;
     border-radius:6px 6px 0 0;background:#f6e7b8;overflow:hidden}
   .inside{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#fff6d6,#e2c98a)}
@@ -60,30 +58,67 @@
     transition:transform .7s ease}
   .leaf.l{left:0;border-right:1px solid #555}
   .leaf.r{right:0;border-left:1px solid #555}
-  .door.open .leaf.l{transform:translateX(-100%)}
-  .door.open .leaf.r{transform:translateX(100%)}
+  .door.open .leaf.l,.cdoor.open .leaf.l{transform:translateX(-100%)}
+  .door.open .leaf.r,.cdoor.open .leaf.r{transform:translateX(100%)}
   .elev.win .panel{border-color:var(--gold)}
   .floor{position:relative;height:74px;background:linear-gradient(#6b5b4a,#4f4336);margin:0 -8px;border-top:4px solid #3a3129}
   #player{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34px;height:60px;
-    transition:left .3s linear}
+    transition:left .3s linear, opacity .5s}
   #player svg{width:100%;height:100%}
   #player.walk svg{animation:bob .25s infinite alternate}
   @keyframes bob{to{transform:translateY(-3px)}}
   .hint{margin:0;color:var(--muted);font-size:13px;text-align:center}
   .msg{min-height:26px;text-align:center;font-weight:700;font-size:16px}
-  .msg.good{color:var(--good)} .msg.bad{color:var(--bad)}
+  .msg.good{color:var(--good)} .msg.bad{color:var(--bad)} .msg.mid{color:var(--gold)}
+
+  /* ---------- Cabine ---------- */
+  .cabin{background:linear-gradient(#4a4238,#3a332b);border-radius:14px;padding:10px;box-shadow:inset 0 0 0 1px #ffffff12}
+  .cab-top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .cab-top .panel{max-width:96px;height:46px}
+  .cab-top .digits{font-size:24px}
+  .dest{font-size:12px;color:var(--muted);text-align:right}
+  .dest b{color:var(--text)}
+  .buttons{display:grid;grid-template-columns:repeat(5,22px);gap:4px}
+  .buttons span{width:22px;height:22px;border-radius:50%;background:#2a2a2a;border:2px solid #777;color:#aaa;
+    font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .buttons span.lit{background:#ffd27a;color:#3b2a00;box-shadow:0 0 8px #ffd27a}
+  .room{position:relative;height:230px;background:linear-gradient(#d9cfb8,#bfb294);border-radius:8px 8px 0 0;overflow:hidden;
+    border:4px solid #8d8371;border-bottom:none}
+  .room::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#a99c80,#8f8268)}
+  .pax{position:absolute;width:46px;height:82px;transition:transform .9s ease, opacity .9s ease}
+  .pax svg{width:100%;height:100%;overflow:visible}
+  .pax .eyes{transition:transform .5s}
+  .pax.down .eyes{transform:translateY(1.6px)}
+  .pax.side .eyes{transform:translateX(1.8px)}
+  .pax.side2 .eyes{transform:translateX(-1.8px)}
+  .pax.up .eyes{transform:translateY(-3px)}
+  .pax .phone{transition:opacity .4s}
+  .pax.nophone .phone{opacity:0}
+  .pax .bagfloor,.pax .baghand{transition:opacity .4s}
+  .pax .baghand{opacity:0}
+  .pax.baghand .baghand{opacity:1}
+  .pax.baghand .bagfloor{opacity:0}
+  .pax.gone{opacity:0}
+  .you-tag{position:absolute;font-size:10px;color:#fff;background:#2f7de1;border-radius:6px;padding:1px 5px;bottom:4px;left:6px}
+  .cdoor{position:relative;height:28px;background:#ffe9a8;border:4px solid #5d646c;border-top:none;border-radius:0 0 6px 6px;overflow:hidden}
+  .guess{display:flex;flex-direction:column;gap:8px;align-items:center}
+  .guess .q{font-weight:700;font-size:15px;text-align:center}
+  .gbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .gbtns button{width:44px;height:44px;border-radius:10px;border:2px solid #555;background:#2a2e35;color:var(--text);
+    font-size:18px;font-weight:800;cursor:pointer}
+  .gbtns button.sel{background:var(--led);color:#1b1205;border-color:var(--led)}
+  .gbtns button:disabled{opacity:.5;cursor:default}
+
   .overlay{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
   .overlay.hidden{display:none}
-  .card{background:#262a30;border-radius:16px;padding:22px 20px;max-width:440px;width:100%;box-shadow:0 10px 40px #0008}
+  .card{background:#262a30;border-radius:16px;padding:22px 20px;max-width:440px;width:100%;box-shadow:0 10px 40px #0008;max-height:92vh;overflow:auto}
   .card h2{margin:0 0 10px;font-size:22px}
+  .card h3{margin:14px 0 4px;font-size:16px;color:var(--gold)}
   .card p,.card li{color:#cfd5db;font-size:15px;line-height:1.45}
   .card ul{padding-left:18px;margin:8px 0}
   .btn{display:inline-block;margin-top:12px;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;
     background:var(--led);color:#1b1205;cursor:pointer;width:100%}
-  .btn.sec{background:#3a4048;color:var(--text)}
   .big{font-size:40px;font-weight:800;color:var(--gold);margin:6px 0}
-  .controls{display:flex;gap:8px}
-  .controls .btn{margin-top:0}
 </style>
 </head>
 <body>
@@ -96,7 +131,8 @@
     <div><small>Record</small><b id="hBest">0</b></div>
   </div>
 
-  <div class="lobby">
+  <!-- Étape 1 : le palier -->
+  <div class="lobby" id="lobby">
     <div class="topline">
       <div class="floorsign">Vous êtes à l'étage<b id="myFloor">–</b></div>
       <div class="callbtn"><span id="call"></span>Appel</div>
@@ -116,8 +152,25 @@
     </div>
   </div>
 
+  <!-- Étape 2 : dans la cabine -->
+  <div class="cabin hidden" id="cabin">
+    <div class="cab-top">
+      <div class="panel"><div class="digits" id="cFloor">7</div><div class="arrows"><i id="cUp">▲</i><i id="cDown">▼</i></div></div>
+      <div class="buttons" id="cButtons"></div>
+      <div class="dest">Vous allez<br>au <b id="cDest">–</b></div>
+    </div>
+    <div class="room" id="room"></div>
+    <div class="cdoor" id="cdoor"><div class="leaf l"></div><div class="leaf r"></div></div>
+  </div>
+
   <div class="msg" id="msg"></div>
-  <p class="hint">Touchez une porte (ou utilisez ← →) pour vous placer devant. Les cabines vont à la même vitesse (1 étage par seconde), mais s'arrêtent au hasard en route, pour une durée variable.</p>
+
+  <div class="guess hidden" id="guess">
+    <div class="q" id="gq">Combien vont sortir ?</div>
+    <div class="gbtns" id="gbtns"></div>
+  </div>
+
+  <p class="hint" id="hint">Touchez une porte (ou utilisez ← →) pour vous placer devant. Les cabines vont à la même vitesse (1 étage par seconde), mais s'arrêtent au hasard en route, pour une durée variable.</p>
 </div>
 
 <div class="overlay" id="overlay">
@@ -131,8 +184,11 @@
   const $ = id => document.getElementById(id);
   const rnd = (a,b) => a + Math.random()*(b-a);
   const rint = (a,b) => Math.floor(rnd(a,b+1));
+  const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=rint(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const floorName = f => f===0 ? 'RDC' : f+'e';
 
-  // ---------- DOM ----------
+  // ---------- DOM palier ----------
   const row = $('row');
   const els = [];
   for (let i=0;i<N;i++){
@@ -146,6 +202,11 @@
     row.appendChild(d);
     els.push({root:d, digits:d.querySelector('.digits'), up:d.querySelectorAll('.arrows i')[0],
       down:d.querySelectorAll('.arrows i')[1], door:d.querySelector('.door'), stopped:d.querySelector('.stopped')});
+  }
+  // boutons d'étage de la cabine
+  for (let f=TOP; f>=0; f--){
+    const s = document.createElement('span'); s.textContent = f===0?'R':f; s.dataset.f=f;
+    $('cButtons').appendChild(s);
   }
 
   // ---------- Son ----------
@@ -168,12 +229,15 @@
   // ---------- État ----------
   let best = 0; try{ best = +localStorage.getItem('asc_best') || 0; }catch(e){}
   $('hBest').textContent = best;
-  let round=0, score=0, streak=0, P=0, elevs=[], running=false, last=0, clock=0;
+  let round=0, score=0, streak=0, P=0, elevs=[], running=false, last=0, clock=0, runId=0;
+  let roundLog = null;
   const player = {door:null, walking:false, since:0, el:$('player')};
 
-  // ---------- Génération d'une manche ----------
-  const SPEED = 1;     // étages par seconde
-  const dwellTime = () => rnd(1, 4.5);   // durée d'arrêt aléatoire
+  // =====================================================================
+  // ÉTAPE 1 : choisir l'ascenseur
+  // =====================================================================
+  const SPEED = 1;
+  const dwellTime = () => rnd(1, 4.5);
   function pickDistinct(arr, k){
     const a = arr.slice(), out = [];
     while (out.length < k && a.length) out.push(a.splice(rint(0,a.length-1),1)[0]);
@@ -223,7 +287,6 @@
     }
   }
 
-  // ---------- Joueur ----------
   function moveTo(i){
     if (!running) return;
     initAudio();
@@ -238,15 +301,15 @@
     player.t = setTimeout(()=>{ player.walking=false; player.since=clock; player.el.classList.remove('walk'); }, 280*dist);
   }
   document.addEventListener('keydown', e => {
+    if ((e.key==='Enter'||e.key===' ') && !$('overlay').classList.contains('hidden')){
+      const b = $('card').querySelector('.btn'); if (b){ e.preventDefault(); b.click(); } return;
+    }
+    if (!$('guess').classList.contains('hidden') && /^[0-9]$/.test(e.key)){ chooseGuess(+e.key); return; }
     if (e.key==='ArrowLeft'){ e.preventDefault(); moveTo(player.door===null?1:Math.max(0,player.door-1)); }
     if (e.key==='ArrowRight'){ e.preventDefault(); moveTo(player.door===null?2:Math.min(N-1,player.door+1)); }
     if (/^[1-4]$/.test(e.key)) moveTo(+e.key-1);
-    if ((e.key==='Enter'||e.key===' ') && !$('overlay').classList.contains('hidden')){
-      const b = $('card').querySelector('.btn'); if (b){ e.preventDefault(); b.click(); }
-    }
   });
 
-  // ---------- Affichage ----------
   function render(){
     elevs.forEach((e,i)=>{
       const v = els[i];
@@ -260,7 +323,6 @@
     });
   }
 
-  // ---------- Boucle ----------
   function tick(now){
     if (!running) return;
     const dt = Math.min(0.05, (now - last)/1000); last = now; clock += dt;
@@ -286,6 +348,7 @@
     ding();
     els[i].door.classList.add('open');
     els[i].root.classList.add('win');
+    els.forEach(v=>v.stopped.classList.remove('on'));
     $('call').classList.remove('on');
     const ok = player.door === i && !player.walking;
     const msg = $('msg');
@@ -303,13 +366,254 @@
       msg.textContent = player.door===null ? `Trop tard ! C'était l'ascenseur ${NAMES[i]}`
         : `Raté… c'était l'ascenseur ${NAMES[i]}`;
     }
+    roundLog = {elev:NAMES[i], ok, p1:gained, guesses:[], p2:0};
     updateHud();
+    // le joueur marche vers l'ascenseur ouvert et entre
+    const myId = runId;
     setTimeout(()=>{
-      if (round >= ROUNDS) return endGame();
-      showCard(`<h2>${ok?'✅ Gagné':'❌ Raté'}</h2>
-        <p>${ok?`+${gained} points (anticipation et série comprises).`:`L'ascenseur ${NAMES[i]} est arrivé le premier.`}</p>
-        <button class="btn">Manche ${round+1} / ${ROUNDS}</button>`, startRound);
-    }, 1600);
+      if (myId !== runId) return;
+      player.el.style.transitionDuration='0.5s';
+      player.el.style.left = POS[i]+'%';
+      setTimeout(()=>{ player.el.style.opacity = 0; }, 500);
+      setTimeout(()=>{ if (myId === runId) startCabin(i); }, 1400);
+    }, 900);
+  }
+
+  // =====================================================================
+  // ÉTAPE 2 : dans la cabine — deviner combien de personnes sortent
+  // =====================================================================
+  // Logique des indices :
+  //  - Une personne qui va VRAIMENT sortir au prochain arrêt se prépare :
+  //    elle montre DEUX signes parmi : lève les yeux vers l'afficheur,
+  //    range son téléphone, prend son sac, avance vers la porte.
+  //  - D'autres passagers bougent « pour rien » : UN seul signe,
+  //    et parfois ils reprennent leur position.
+  //  => Il faut compter les personnes qui montrent au moins deux signes.
+  const SKINS = ['#f2c9a0','#e0ac7e','#c68c5d','#8d5a3b','#f6d7b8'];
+  const HAIR  = ['#2b1d14','#5a3a22','#111','#8a6a3d','#6e6e6e','#b9b0a0'];
+  const SHIRT = ['#c0392b','#16a085','#8e44ad','#d35400','#2c3e50','#7f8c8d','#27ae60','#b7950b','#a93226','#1f618d'];
+  const SLOTS = [];
+  [[10,0.78],[68,0.89],[126,1]].forEach(([y,sc], r) => {
+    for (let c=0;c<4;c++) SLOTS.push({x:8 + c*23 + (r===1?4:0), y, sc, row:r});
+  });
+
+  function paxSVG(p){
+    const hairStyle = p.hairLong
+      ? `<path d="M11 12 Q12 2 20 2 Q28 2 29 12 L29 22 Q27 15 26 11 Q20 6 14 11 Q13 15 11 22 Z" fill="${p.hair}"/>`
+      : `<path d="M12 10 Q13 2 20 2 Q27 2 28 10 Q24 6 20 6 Q16 6 12 10 Z" fill="${p.hair}"/>`;
+    return `<svg viewBox="0 0 40 72">
+      <g class="bagfloor">${p.bag?`<rect x="29" y="58" width="10" height="11" rx="2" fill="${p.bagColor}"/><path d="M31 58 Q34 53 37 58" stroke="${p.bagColor}" stroke-width="1.5" fill="none"/>`:''}</g>
+      <rect x="13" y="44" width="6" height="25" rx="3" fill="#2d3138"/>
+      <rect x="21" y="44" width="6" height="25" rx="3" fill="#2d3138"/>
+      <rect x="10" y="20" width="20" height="27" rx="6" fill="${p.shirt}"/>
+      <rect x="6" y="22" width="5" height="18" rx="2.5" fill="${p.shirt}"/>
+      <rect x="29" y="22" width="5" height="18" rx="2.5" fill="${p.shirt}"/>
+      <circle cx="20" cy="11" r="8.5" fill="${p.skin}"/>
+      ${hairStyle}
+      <g class="eyes"><circle cx="17" cy="12" r="1.4" fill="#222"/><circle cx="23" cy="12" r="1.4" fill="#222"/></g>
+      ${p.phone?`<rect class="phone" x="16" y="28" width="8" height="11" rx="1.5" fill="#1a1a1a" stroke="#6cc4ff" stroke-width=".8"/>`:''}
+      <g class="baghand">${p.bag?`<rect x="30" y="38" width="9" height="11" rx="2" fill="${p.bagColor}"/>`:''}</g>
+    </svg>`;
+  }
+
+  let cab = null, guessVal = null, guessOpen = false;
+
+  function buildCabin(){
+    // destination du joueur, arrêts et passagers
+    const goDown = Math.random() < .5;
+    const dest = goDown ? 0 : TOP;
+    const nStops = round <= 3 ? 3 : round <= 7 ? 4 : 5;
+    const between = []; for (let f=FLOOR+(goDown?-1:1); f!==dest; f+=(goDown?-1:1)) between.push(f);
+    const stopFloors = pickDistinct(between, nStops).sort((a,b)=> goDown ? b-a : a-b);
+    const decoyRate = Math.min(0.55, 0.18 + round*0.035);
+    const revertRate = 0.5;
+    // nombre de sortants par arrêt (0 possible : quelqu'un attend sur le palier)
+    let counts, total;
+    do {
+      counts = stopFloors.map(() => { const r = Math.random(); return r<.15?0 : r<.45?1 : r<.75?2 : r<.93?3 : 4; });
+      total = counts.reduce((a,b)=>a+b,0);
+    } while (total > 10 || total < nStops);
+    const toDest = Math.min(rint(1,3), 11-total);
+    const pax = [];
+    counts.forEach((k,j)=>{ for (let n=0;n<k;n++) pax.push({dest:stopFloors[j]}); });
+    for (let n=0;n<toDest;n++) pax.push({dest});
+    const slots = shuffle(SLOTS.map((_,i)=>i)).slice(0, pax.length);
+    pax.forEach((p,i)=>{
+      p.slot = SLOTS[slots[i]];
+      p.skin = SKINS[rint(0,SKINS.length-1)]; p.hair = HAIR[rint(0,HAIR.length-1)];
+      p.shirt = SHIRT[rint(0,SHIRT.length-1)]; p.hairLong = Math.random()<.4;
+      p.phone = Math.random() < .55; p.bag = Math.random() < .45;
+      p.bagColor = ['#7a4b2a','#3b3b3b','#9c2f4a','#2f5d7a'][rint(0,3)];
+      p.gaze = p.phone ? 'down' : ['down','side','side2'][rint(0,2)];
+      p.cues = new Set(); p.gone = false;
+    });
+    return {dest, goDown, stops: stopFloors.map((f,j)=>({floor:f, count:counts[j]})), pax, decoyRate, revertRate, floor:FLOOR};
+  }
+
+  function drawPax(p){
+    const el = document.createElement('div');
+    el.className = 'pax ' + p.gaze;
+    el.style.left = p.slot.x + '%';
+    el.style.top = p.slot.y + 'px';
+    el.style.zIndex = 10 + p.slot.row*10;
+    el.innerHTML = paxSVG(p);
+    p.el = el; applyPose(p);
+    $('room').appendChild(el);
+  }
+  function applyPose(p){
+    const el = p.el, c = p.cues;
+    el.classList.remove('down','side','side2','up');
+    el.classList.add(c.has('look') ? 'up' : p.gaze);
+    el.classList.toggle('nophone', c.has('phone'));
+    el.classList.toggle('baghand', c.has('bag'));
+    const step = c.has('step') ? 9 : 0;
+    el.style.transform = p.gone ? `translateY(160px) scale(${p.slot.sc})` : `translateY(${step}px) scale(${p.slot.sc})`;
+  }
+  function cueOptions(p){
+    const o = ['look','step'];
+    if (p.phone) o.push('phone');
+    if (p.bag) o.push('bag');
+    return o.filter(x => !p.cues.has(x));
+  }
+
+  function setCabFloor(f, dir){
+    $('cFloor').textContent = Math.round(f);
+    $('cUp').classList.toggle('on', dir>0);
+    $('cDown').classList.toggle('on', dir<0);
+  }
+  function setButtons(){
+    const lit = new Set(cab.stops.filter(s=>!s.done).map(s=>s.floor).concat([cab.dest]));
+    $('cButtons').querySelectorAll('span').forEach(s => s.classList.toggle('lit', lit.has(+s.dataset.f)));
+  }
+
+  function openGuess(stop, maxN){
+    guessVal = null; guessOpen = true;
+    $('gq').textContent = `Prochain arrêt : ${floorName(stop.floor)}. Combien de personnes vont sortir ?`;
+    const g = $('gbtns'); g.innerHTML = '';
+    for (let n=0;n<=maxN;n++){
+      const b = document.createElement('button'); b.textContent = n;
+      b.onclick = () => chooseGuess(n);
+      g.appendChild(b);
+    }
+    $('guess').classList.remove('hidden');
+  }
+  function chooseGuess(n){
+    if (!guessOpen) return;
+    const bs = $('gbtns').querySelectorAll('button');
+    if (n >= bs.length) return;
+    guessVal = n;
+    bs.forEach((b,i)=>b.classList.toggle('sel', i===n));
+  }
+  function closeGuess(){
+    guessOpen = false;
+    $('gbtns').querySelectorAll('button').forEach(b=>b.disabled=true);
+  }
+
+  function travel(from, to, seconds, myId){
+    return new Promise(res => {
+      const t0 = performance.now(), dir = Math.sign(to-from);
+      const step = now => {
+        if (myId !== runId) return res();
+        const k = Math.min(1, (now - t0)/(seconds*1000));
+        setCabFloor(from + (to-from)*k, dir);
+        if (k < 1) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  async function startCabin(elevIdx){
+    const myId = runId;
+    cab = buildCabin();
+    $('lobby').classList.add('hidden');
+    $('cabin').classList.remove('hidden');
+    $('hint').textContent = "Observez les passagers pendant le trajet : ceux qui vont descendre se préparent… mais attention, certains bougent sans raison.";
+    $('room').innerHTML = '<div class="you-tag">Vous êtes devant la porte</div>';
+    cab.pax.forEach(drawPax);
+    $('cDest').textContent = floorName(cab.dest);
+    setCabFloor(FLOOR, cab.goDown?-1:1);
+    setButtons();
+    $('cdoor').classList.add('open');
+    $('msg').className = 'msg';
+    $('msg').textContent = `Vous entrez dans l'ascenseur ${NAMES[elevIdx]} et appuyez sur ${floorName(cab.dest)}.`;
+    await sleep(1600); if (myId!==runId) return;
+    $('cdoor').classList.remove('open');
+    await sleep(800); if (myId!==runId) return;
+
+    let cur = FLOOR;
+    for (const stop of cab.stops){
+      const inside = cab.pax.filter(p=>!p.gone);
+      const leavers = inside.filter(p=>p.dest===stop.floor);
+      const others = inside.filter(p=>p.dest!==stop.floor);
+      const decoys = others.filter(()=>Math.random() < cab.decoyRate);
+      const dist = Math.abs(stop.floor - cur);
+      const T = Math.max(6, dist*1.6);               // durée du trajet jusqu'à l'arrêt (s)
+      $('msg').className='msg'; $('msg').textContent = 'Observez bien…';
+      openGuess(stop, Math.min(6, inside.length));
+
+      // programmation des signes (non instantanés, étalés dans le trajet)
+      const timers = [];
+      const later = (ms, fn) => timers.push(setTimeout(()=>{ if (myId===runId) fn(); }, ms));
+      leavers.forEach(p => {
+        const opts = shuffle(cueOptions(p)).slice(0, 2);
+        opts.forEach((c,k) => later(rnd(0.6, T*0.55)*1000 + k*rnd(700,1600), ()=>{ p.cues.add(c); applyPose(p); }));
+      });
+      decoys.forEach(p => {
+        const c = shuffle(cueOptions(p))[0]; if (!c) return;
+        const at = rnd(0.4, T*0.75)*1000;
+        later(at, ()=>{ p.cues.add(c); applyPose(p); });
+        if (Math.random() < cab.revertRate)
+          later(at + rnd(1200, 2600), ()=>{ p.cues.delete(c); applyPose(p); });
+      });
+
+      await travel(cur, stop.floor, T, myId); if (myId!==runId) return;
+      timers.forEach(clearTimeout);
+      cur = stop.floor;
+      closeGuess();
+      setCabFloor(cur, cab.goDown?-1:1);
+      ding();
+      stop.done = true; setButtons();
+      $('cdoor').classList.add('open');
+      await sleep(600); if (myId!==runId) return;
+      leavers.forEach(p => { p.gone = true; applyPose(p); });
+      // résultat
+      const real = stop.count, g = guessVal;
+      let pts = 0, txt, cls;
+      if (g === null){ txt = `Pas de réponse… ${real} personne(s) sont sorties.`; cls='bad'; }
+      else if (g === real){ pts = 80; txt = `Exact ! ${real} sortie(s) · +80`; cls='good'; }
+      else if (Math.abs(g-real) === 1){ pts = 20; txt = `Presque : ${real} sortie(s), vous aviez dit ${g} · +20`; cls='mid'; }
+      else { txt = `Non : ${real} sortie(s), vous aviez dit ${g}.`; cls='bad'; }
+      score += pts; roundLog.p2 += pts; roundLog.guesses.push({floor:stop.floor, real, g});
+      updateHud();
+      $('msg').className = 'msg ' + cls; $('msg').textContent = txt;
+      await sleep(2200); if (myId!==runId) return;
+      // ceux qui restent reprennent leur position
+      cab.pax.filter(p=>!p.gone).forEach(p => { p.cues.clear(); applyPose(p); });
+      $('cdoor').classList.remove('open');
+      await sleep(900); if (myId!==runId) return;
+    }
+    // trajet final
+    $('guess').classList.add('hidden');
+    $('msg').className='msg'; $('msg').textContent = `Direction ${floorName(cab.dest)}…`;
+    await travel(cur, cab.dest, Math.max(2, Math.abs(cab.dest-cur)*0.8), myId); if (myId!==runId) return;
+    ding(); $('cdoor').classList.add('open');
+    cab.pax.forEach(p=>{ p.gone = true; applyPose(p); });
+    $('msg').textContent = `Vous êtes arrivé au ${floorName(cab.dest)}.`;
+    await sleep(1500); if (myId!==runId) return;
+    endRound();
+  }
+
+  function endRound(){
+    const L = roundLog;
+    const lines = L.guesses.map(x => `<li>${floorName(x.floor)} : ${x.real} sortie(s) — ${x.g===null?'pas de réponse':'vous : '+x.g} ${x.g===x.real?'✅':''}</li>`).join('');
+    const html = `<h2>Manche ${round} terminée</h2>
+      <h3>Étape 1 · L'ascenseur</h3>
+      <p>${L.ok?`✅ Bon choix (ascenseur ${L.elev}) · +${L.p1}`:`❌ C'était l'ascenseur ${L.elev}`}</p>
+      <h3>Étape 2 · Les sorties</h3>
+      <ul>${lines}</ul>
+      <p>+${L.p2} points</p>
+      <button class="btn">${round>=ROUNDS?'Voir le résultat':`Manche ${round+1} / ${ROUNDS}`}</button>`;
+    showCard(html, round>=ROUNDS ? endGame : startRound);
   }
 
   function updateHud(){
@@ -319,16 +623,25 @@
     $('hBest').textContent = best;
   }
 
+  function showLobby(){
+    $('cabin').classList.add('hidden');
+    $('guess').classList.add('hidden');
+    $('lobby').classList.remove('hidden');
+    $('hint').textContent = "Touchez une porte (ou utilisez ← →) pour vous placer devant. Les cabines vont à la même vitesse (1 étage par seconde), mais s'arrêtent au hasard en route, pour une durée variable.";
+  }
+
   function startRound(){
     hideCard();
+    runId++;
     round++;
+    showLobby();
     makeRound();
     els.forEach(v=>{ v.door.classList.remove('open'); v.root.classList.remove('win'); });
     $('myFloor').textContent = P;
     $('call').classList.add('on');
     $('msg').className='msg'; $('msg').textContent = 'Quel ascenseur arrivera le premier ?';
     player.door = null; player.walking = false;
-    player.el.style.transitionDuration='0s'; player.el.style.left='50%';
+    player.el.style.transitionDuration='0s'; player.el.style.left='50%'; player.el.style.opacity=1;
     updateHud(); render();
     running = true; clock = 0; last = performance.now();
     requestAnimationFrame(tick);
@@ -337,6 +650,7 @@
   function newGame(){ initAudio(); round=0; score=0; streak=0; updateHud(); startRound(); }
 
   function endGame(){
+    runId++;
     const record = score > best;
     if (record){ best = score; try{ localStorage.setItem('asc_best', best); }catch(e){} }
     updateHud();
@@ -353,14 +667,20 @@
   }
   function hideCard(){ $('overlay').classList.add('hidden'); }
 
+  // Écran d'accueil
   showCard(`<h2>🛗 Le Jeu des Ascenseurs</h2>
-    <p>Vous attendez au <b>7e étage</b>. Les 4 ascenseurs viennent tous vous chercher : chacun s'arrêtera forcément au 7e.</p>
+    <h3>Étape 1 · Le bon ascenseur</h3>
     <ul>
-      <li>Les afficheurs montrent l'étage de chaque cabine et son sens (▲ ▼).</li>
-      <li>Même vitesse pour tous : <b>1 étage par seconde</b>.</li>
-      <li>Mais les cabines s'arrêtent <b>au hasard</b> à d'autres étages, et chaque arrêt a une durée différente.</li>
-      <li>Une cabine qui s'éloigne du 7e devra faire demi-tour avant de venir.</li>
-      <li>Observez, anticipez, et changez de porte si besoin. Plus vous choisissez tôt le bon, plus vous gagnez.</li>
+      <li>Vous attendez au <b>7e étage</b>. Les 4 ascenseurs viendront tous s'y arrêter.</li>
+      <li>Les afficheurs montrent l'étage et le sens (▲ ▼). Même vitesse pour tous, mais des arrêts au hasard, de durée variable.</li>
+      <li>Placez-vous devant celui qui arrivera <b>le premier</b>. Plus vous choisissez tôt, plus vous gagnez.</li>
+    </ul>
+    <h3>Étape 2 · Dans la cabine</h3>
+    <ul>
+      <li>L'ascenseur est plein. À chaque arrêt, devinez <b>combien de personnes vont sortir</b>, avant que la porte s'ouvre.</li>
+      <li>Ceux qui vont descendre se préparent discrètement pendant le trajet… mais d'autres bougent sans raison.</li>
+      <li>Observez bien : un seul geste ne suffit pas toujours à dire que quelqu'un va sortir.</li>
+      <li>Réponse exacte : +80 · à une personne près : +20.</li>
     </ul>
     <p>${ROUNDS} manches, de plus en plus difficiles.</p>
     <button class="btn">Commencer</button>`, newGame);

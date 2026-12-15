@@ -1,6 +1,6 @@
 // Service worker : met le jeu en cache pour qu'il marche hors ligne.
 // Changez le numéro de version à chaque mise à jour du jeu.
-const CACHE = 'ascenseurs-v1';
+const CACHE = 'ascenseurs-v2';
 const FILES = [
   './',
   './index.html',
